@@ -19,9 +19,12 @@ params:
     optional: false
 locales:
   zh:
-    admin_user.name: 管理员账号
-    admin_user.description: 用于登录面板的账号。
-    admin_secret.name: 管理员密码
-    admin_secret.description: 用于登录面板的密码。
-    panel_port.name: 面板端口
-    panel_port.description: 请选择主机上未被占用的 TCP 端口（1024–65535）。
+    admin_user:
+      name: 管理员账号
+      description: 用于登录面板的账号。
+    admin_secret:
+      name: 管理员密码
+      description: 用于登录面板的密码。
+    panel_port:
+      name: 面板端口
+      description: 请选择主机上未被占用的 TCP 端口（1024–65535）。
