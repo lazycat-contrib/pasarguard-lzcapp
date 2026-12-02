@@ -1,0 +1,27 @@
+params:
+  - id: admin_user
+    type: string
+    name: Administrator username
+    description: Username for signing in to the panel.
+    default_value: admin
+    optional: false
+  - id: admin_secret
+    type: secret
+    name: Panel sign-in secret
+    description: Password for signing in to the panel.
+    default_value: '$random(len=32)'
+    optional: false
+  - id: panel_port
+    type: string
+    name: Panel port
+    description: Choose an unused TCP port from 1024 to 65535 on the host.
+    default_value: '8000'
+    optional: false
+locales:
+  zh:
+    admin_user.name: 管理员账号
+    admin_user.description: 用于登录面板的账号。
+    admin_secret.name: 管理员密码
+    admin_secret.description: 用于登录面板的密码。
+    panel_port.name: 面板端口
+    panel_port.description: 请选择主机上未被占用的 TCP 端口（1024–65535）。

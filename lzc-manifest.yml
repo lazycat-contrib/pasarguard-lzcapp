@@ -1,0 +1,27 @@
+application:
+  subdomain: pasarguard
+  upstreams:
+    - location: /
+      backend: http://host.lzcapp:{{ .U.panel_port }}/
+  public_path:
+    - /sub/
+services:
+  panel:
+    # upstream: docker.io/pasarguard/panel:v5.6.0
+    image: docker.1ms.run/pasarguard/panel:v5.6.0
+    network_mode: host
+    environment:
+      - UVICORN_HOST=0.0.0.0
+      - {{ printf "UVICORN_PORT=%s" .U.panel_port | quote }}
+      - {{ printf "SUDO_USERNAME=%s" .U.admin_user | quote }}
+      - {{ printf "SUDO_PASSWORD=%s" .U.admin_secret | quote }}
+      - SQLALCHEMY_DATABASE_URL=sqlite+aiosqlite:////var/lib/pasarguard/db.sqlite3
+      - {{ printf "ALLOWED_ORIGINS=https://%s" .S.AppDomain | quote }}
+    binds:
+      - /lzcapp/var/pasarguard:/var/lib/pasarguard
+    healthcheck:
+      test: ["CMD", "/code/healthcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s

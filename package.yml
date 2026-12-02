@@ -1,0 +1,20 @@
+package: community.lazycat.app.pasarguard
+version: 5.6.0
+name: PasarGuard
+description: Self-hosted dashboard for managing PasarGuard nodes, users, and subscriptions.
+min_os_version: 1.5.0
+homepage: https://github.com/PasarGuard/panel
+author: PasarGuard
+license: AGPL-3.0
+locales:
+  zh:
+    description: 自托管管理面板，用于管理 PasarGuard 节点、用户和订阅。
+    usage: |
+      安装时设置管理员账号和密码，打开应用后登录管理面板。
+      应用使用主机网络，请确保所选端口未被其他服务占用。请勿将面板端口直接暴露到公网。
+      订阅路径为 /sub/。订阅链接含访问令牌，请勿分享给无关人员。
+  en:
+    usage: |
+      Set the administrator credentials during installation, then open the app and sign in.
+      The app uses host networking. Choose an unused port and do not expose it directly to the public Internet.
+      Subscription links under /sub/ include access tokens. Keep them private.
